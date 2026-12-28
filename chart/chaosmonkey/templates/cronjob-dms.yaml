@@ -19,6 +19,9 @@ spec:
             {{- include "chaosmonkey.selectorLabels" . | nindent 12 }}
             app.kubernetes.io/component: dms-canary
         spec:
+          {{- with .Values.priorityClassName }}
+          priorityClassName: {{ . }}
+          {{- end }}
           serviceAccountName: {{ include "chaosmonkey.serviceAccountName" . }}
           restartPolicy: Never
           {{- with .Values.tolerations }}

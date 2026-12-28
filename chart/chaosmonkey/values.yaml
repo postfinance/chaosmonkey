@@ -61,6 +61,8 @@ topologySpreadConstraints: []
 podLabels: {}
 podAnnotations: {}
 
+priorityClassName: ""
+
 extraVolumes: []
 extraVolumeMounts: []
 

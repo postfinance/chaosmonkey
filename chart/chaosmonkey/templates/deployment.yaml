@@ -26,6 +26,9 @@ spec:
         {{- end }}
       {{- end }}
     spec:
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
       serviceAccountName: {{ include "chaosmonkey.serviceAccountName" . }}
       securityContext:
         runAsNonRoot: true
